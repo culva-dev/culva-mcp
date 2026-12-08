@@ -1,23 +1,23 @@
-# Install SPM MCP
+# Install Culva MCP
 
 Machine-readable install notes for an agent setting this up for a human.
 
 ## Fastest path
 
 ```bash
-npx -y @spmos/spm-mcp init --write
+npx -y @culva/culva-mcp init --write
 ```
 
 It opens the key page, takes the key, proves it with one real call, and writes
 the Cline settings file. Without `--write` it prints the block instead.
 
 If the human has no key yet, send them to
-<https://app.spmos.ai/api?utm_source=spm-mcp&utm_medium=llms-install> and ask
+<https://app.culva.dev/api?utm_source=culva-mcp&utm_medium=llms-install> and ask
 for `memory:read`, `memory:write` and `memory:partition`.
 
 ## Manual
 
-Server URL `https://api.spmos.ai/mcp`, transport `streamableHttp`, header
+Server URL `https://api.culva.dev/mcp`, transport `streamableHttp`, header
 `Authorization: Bearer <key>`. Cline settings file
 (`~/.cline/data/settings/cline_mcp_settings.json` or
 `$CLINE_MCP_SETTINGS_PATH`):
@@ -27,7 +27,7 @@ Server URL `https://api.spmos.ai/mcp`, transport `streamableHttp`, header
   "mcpServers": {
     "spm": {
       "type": "streamableHttp",
-      "url": "https://api.spmos.ai/mcp",
+      "url": "https://api.culva.dev/mcp",
       "headers": { "Authorization": "Bearer <key>" },
       "disabled": false,
       "autoApprove": []
@@ -37,8 +37,8 @@ Server URL `https://api.spmos.ai/mcp`, transport `streamableHttp`, header
 ```
 
 Merge into an existing `mcpServers` object. Clients that cannot send headers
-use the stdio relay instead: `command: npx`, `args: ["-y", "@spmos/spm-mcp"]`,
-env `SPM_API_KEY`.
+use the stdio relay instead: `command: npx`, `args: ["-y", "@culva/culva-mcp"]`,
+env `CULVA_API_KEY`.
 
 ## Make the agent actually use it
 

@@ -40,5 +40,5 @@ export function repoLabel(cwd = process.cwd()) {
 
 /** Client header: identifies the shim, its version, and the repo. */
 export function clientTag(version, cwd = process.cwd()) {
-  return `spm-mcp/${version}/${repoId(cwd)}`.slice(0, 48);
+  return `culva-mcp/${version}/${repoId(cwd)}`.slice(0, 48);
 }

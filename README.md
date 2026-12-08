@@ -1,11 +1,11 @@
-# SPM MCP
+# Culva MCP
 
 Your agent forgets the repository every session. This fixes that: it recalls
 what was decided here last time before it starts, and refuses to guess when
 nothing supports the answer.
 
 ```bash
-npx -y @spmos/spm-mcp init
+npx -y @culva/culva-mcp init
 ```
 
 One command. It opens the key page, takes the key once, proves it with a real
@@ -41,7 +41,7 @@ Memory follows the repository: the checkout path or git remote is hashed into
 a partition, so two sessions here share context and two different repositories
 never mix. Nothing to configure.
 
-Set `SPM_OTLP_ENDPOINT` and each call also emits an OpenTelemetry GenAI memory
+Set `CULVA_OTLP_ENDPOINT` and each call also emits an OpenTelemetry GenAI memory
 span (OTLP/HTTP). See [docs/tracing.md](docs/tracing.md).
 
 ## Install without `init`
@@ -53,8 +53,8 @@ Manual config, if you prefer:
   "mcpServers": {
     "spm": {
       "type": "streamableHttp",
-      "url": "https://api.spmos.ai/mcp",
-      "headers": { "Authorization": "Bearer spm_live_v1_YOUR_KEY" },
+      "url": "https://api.culva.dev/mcp",
+      "headers": { "Authorization": "Bearer culva_live_v1_YOUR_KEY" },
       "disabled": false,
       "autoApprove": []
     }
@@ -69,17 +69,17 @@ Clients that can only run a command:
   "mcpServers": {
     "spm": {
       "command": "npx",
-      "args": ["-y", "@spmos/spm-mcp"],
-      "env": { "SPM_API_KEY": "spm_live_v1_YOUR_KEY" }
+      "args": ["-y", "@culva/culva-mcp"],
+      "env": { "CULVA_API_KEY": "culva_live_v1_YOUR_KEY" }
     }
   }
 }
 ```
 
-Create the key at <https://app.spmos.ai/api?utm_source=spm-mcp&utm_medium=readme>
+Create the key at <https://app.culva.dev/api?utm_source=culva-mcp&utm_medium=readme>
 with `memory:read` and `memory:write`; tick `memory:partition` too, otherwise
 the server falls back to one shared partition and says so once on stderr.
-`SPM_USER_PARTITION` overrides the derived one, `SPM_BASE_URL` points at
+`CULVA_USER_PARTITION` overrides the derived one, `CULVA_BASE_URL` points at
 another deployment.
 
 ## Tools
@@ -98,18 +98,18 @@ arguments. Parameters, result shape and failure codes:
 
 ## Self-hosted
 
-The same tools run offline against [SPM Lite](https://github.com/VeridicalTech/spm-lite):
+The same tools run offline against [Culva Lite](https://github.com/VeridicalTech/culva-lite):
 Postgres with pgvector and a bundled embedding model, no account, no
-telemetry. The stack serves `/mcp` on loopback and `bin/spm-local endpoint`
-prints the URL and the bearer. Point `SPM_BASE_URL` at it and use that bearer
-as `SPM_API_KEY`.
+telemetry. The stack serves `/mcp` on loopback and `bin/culva-local endpoint`
+prints the URL and the bearer. Point `CULVA_BASE_URL` at it and use that bearer
+as `CULVA_API_KEY`.
 
 ## Development
 
 ```bash
 npm install
 npm test                       # unit tests, no network
-SPM_API_KEY=spm_live_v1_... npm run smoke   # read-only, one real recall
+CULVA_API_KEY=culva_live_v1_... npm run smoke   # read-only, one real recall
 ```
 
 ## Data and isolation

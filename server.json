@@ -1,44 +1,44 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.VeridicalTech/spm-mcp",
-  "title": "SPM MCP",
-  "description": "Memory that refuses with a reason instead of guessing; hosted or fully local (SPM Lite).",
-  "version": "0.3.2",
-  "websiteUrl": "https://spmos.ai",
+  "name": "io.github.VeridicalTech/culva-mcp",
+  "title": "Culva MCP",
+  "description": "Memory that refuses with a reason instead of guessing; hosted or fully local (Culva Lite).",
+  "version": "0.4.0",
+  "websiteUrl": "https://culva.dev",
   "repository": {
-    "url": "https://github.com/VeridicalTech/spm-mcp",
+    "url": "https://github.com/VeridicalTech/culva-mcp",
     "source": "github"
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.spmos.ai/mcp"
+      "url": "https://api.culva.dev/mcp"
     }
   ],
   "packages": [
     {
       "registryType": "npm",
       "registry": "https://registry.npmjs.org",
-      "identifier": "@spmos/spm-mcp",
-      "version": "0.3.2",
+      "identifier": "@culva/culva-mcp",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       },
       "packageArguments": [],
       "environmentVariables": [
         {
-          "name": "SPM_BASE_URL",
-          "description": "Set to http://127.0.0.1:8790 for a local SPM Lite stack; default is the hosted service",
+          "name": "CULVA_BASE_URL",
+          "description": "Set to http://127.0.0.1:8790 for a local Culva Lite stack; default is the hosted service",
           "isRequired": false
         },
         {
-          "name": "SPM_API_KEY",
-          "description": "SPM API key with memory:read",
+          "name": "CULVA_API_KEY",
+          "description": "Culva API key with memory:read",
           "isRequired": true,
           "isSecret": true
         },
         {
-          "name": "SPM_USER_PARTITION",
+          "name": "CULVA_USER_PARTITION",
           "description": "Optional end-user partition",
           "isRequired": false
         }

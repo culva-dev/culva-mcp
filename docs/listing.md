@@ -11,18 +11,18 @@ Per-end-user partitions; every result links to its source.
 
 ## Longer
 
-SPM MCP gives an agent memory that can say "I don't know". Answers must be
+Culva MCP gives an agent memory that can say "I don't know". Answers must be
 backed by a stored source: the server returns `gate_reason` and evidence refs,
 and abstains with a machine-readable reason when support is missing. Memory is
 partitioned per end user inside a tenant, so one customer's context never
-leaks into another's recall. Hosted at `https://api.spmos.ai/mcp`
+leaks into another's recall. Hosted at `https://api.culva.dev/mcp`
 (`streamableHttp`, bearer key); a stdio relay ships in this repo for clients
 that cannot send headers.
 
 ## Metric
 
 Stickiness for this listing is **a second session in the same repository**, not
-installs. The shim sends `x-spm-client: spm-mcp/<version>/repo-<hash>`, so a
+installs. The shim sends `x-culva-client: culva-mcp/<version>/repo-<hash>`, so a
 repeat visit to the same repo is countable from activity rows without storing
 paths.
 
@@ -32,6 +32,6 @@ mcp, memory, context, agents, rag, personalization, multitenant
 
 ## Links
 
-- Repo: https://github.com/VeridicalTech/spm-mcp
-- Signup (tracked): https://app.spmos.ai/api?utm_source=LISTING&utm_medium=directory
-- Registry: `io.github.VeridicalTech/spm-mcp`
+- Repo: https://github.com/VeridicalTech/culva-mcp
+- Signup (tracked): https://app.culva.dev/api?utm_source=LISTING&utm_medium=directory
+- Registry: `io.github.VeridicalTech/culva-mcp`

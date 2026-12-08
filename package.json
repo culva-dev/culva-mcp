@@ -1,10 +1,10 @@
 {
-  "name": "@spmos/spm-mcp",
-  "version": "0.3.2",
-  "description": "MCP server for SPM memory: evidence-gated recall with per-end-user partitions.",
+  "name": "@culva/culva-mcp",
+  "version": "0.4.0",
+  "description": "MCP server for Culva memory: evidence-gated recall with per-end-user partitions.",
   "type": "module",
   "bin": {
-    "spm-mcp": "src/index.js"
+    "culva-mcp": "src/index.js"
   },
   "files": [
     "src",
@@ -31,12 +31,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/VeridicalTech/spm-mcp.git"
+    "url": "git+https://github.com/VeridicalTech/culva-mcp.git"
   },
-  "homepage": "https://spmos.ai",
+  "homepage": "https://culva.dev",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
   },
   "devDependencies": {},
-  "mcpName": "io.github.VeridicalTech/spm-mcp"
+  "mcpName": "io.github.VeridicalTech/culva-mcp"
 }

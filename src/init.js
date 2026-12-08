@@ -1,4 +1,4 @@
-// `spm-mcp init`: one step from "no key" to "installed and proven".
+// `culva-mcp init`: one step from "no key" to "installed and proven".
 //
 // The first-run we optimised before was a JSON block plus a signup trip. This
 // opens the signup page already tagged with the repo, takes the key once, and
@@ -13,12 +13,12 @@ import { createInterface } from "node:readline/promises";
 
 import { repoLabel } from "./repo.js";
 
-export const SIGNUP_BASE = "https://app.spmos.ai/api";
-const KEY_RE = /^spm_live_v1_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{43}$/;
+export const SIGNUP_BASE = "https://app.culva.dev/api";
+const KEY_RE = /^culva_live_v1_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{43}$/;
 
 export function signupUrl(cwd = process.cwd()) {
   const params = new URLSearchParams({
-    utm_source: "spm-mcp",
+    utm_source: "culva-mcp",
     utm_medium: "init",
     utm_campaign: repoLabel(cwd),
   });
@@ -29,7 +29,7 @@ export function clineSettingsPath(env = process.env) {
   return env.CLINE_MCP_SETTINGS_PATH || join(homedir(), ".cline", "data", "settings", "cline_mcp_settings.json");
 }
 
-const DEFAULT_BASE = "https://api.spmos.ai";
+const DEFAULT_BASE = "https://api.culva.dev";
 
 // stdio by default: it keeps the key out of client configs and is the only
 // transport where the shim can emit tracing spans. `direct` is for clients
@@ -46,10 +46,10 @@ export function clineEntry(key, baseUrl, { direct = false } = {}) {
   }
   return {
     command: "npx",
-    args: ["-y", "@spmos/spm-mcp"],
+    args: ["-y", "@culva/culva-mcp"],
     env: {
-      SPM_API_KEY: key,
-      ...(baseUrl && baseUrl !== DEFAULT_BASE ? { SPM_BASE_URL: baseUrl } : {}),
+      CULVA_API_KEY: key,
+      ...(baseUrl && baseUrl !== DEFAULT_BASE ? { CULVA_BASE_URL: baseUrl } : {}),
     },
     disabled: false,
     autoApprove: [],
@@ -105,7 +105,7 @@ export async function runInit({
     rl.close();
   }
   if (!KEY_RE.test(key)) {
-    stdout.write("\nThat does not look like an SPM key (spm_live_v1_...). Nothing was written.\n");
+    stdout.write("\nThat does not look like a Culva key (culva_live_v1_...). Nothing was written.\n");
     return 1;
   }
 

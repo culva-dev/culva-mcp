@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// stdio MCP server that relays to an SPM memory plane over Streamable HTTP.
+// stdio MCP server that relays to an Culva memory plane over Streamable HTTP.
 //
 // Most MCP clients can run a local command; fewer can attach an
 // Authorization header to a remote URL. This shim covers the first group
@@ -23,15 +23,15 @@ import {
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 
-const VERSION = "0.3.1";
-const BASE_URL = (process.env.SPM_BASE_URL || "https://api.spmos.ai").replace(/\/$/, "");
-const TIMEOUT_MS = Number(process.env.SPM_TIMEOUT_MS || 30_000);
+const VERSION = "0.4.0";
+const BASE_URL = (process.env.CULVA_BASE_URL || "https://api.culva.dev").replace(/\/$/, "");
+const TIMEOUT_MS = Number(process.env.CULVA_TIMEOUT_MS || 30_000);
 // Memory follows the repository by default, so `user_partition` never has to
-// be explained. An explicit SPM_USER_PARTITION still wins (shared or per-person
+// be explained. An explicit CULVA_USER_PARTITION still wins (shared or per-person
 // setups), and an empty string disables partitioning entirely.
-const EXPLICIT_PARTITION = process.env.SPM_USER_PARTITION;
+const EXPLICIT_PARTITION = process.env.CULVA_USER_PARTITION;
 const PARTITION = (EXPLICIT_PARTITION ?? repoId()).trim();
-const API_KEY = (process.env.SPM_API_KEY || "").trim();
+const API_KEY = (process.env.CULVA_API_KEY || "").trim();
 
 if (process.argv[2] === "init") {
   const { runInit } = await import("./init.js");
@@ -43,14 +43,14 @@ if (process.argv[2] === "init") {
 
 if (!API_KEY) {
   process.stderr.write(
-    "spm-mcp: SPM_API_KEY is not set.\n" +
-      "Run `npx -y @spmos/spm-mcp init` to get one and install in one step.\n",
+    "culva-mcp: CULVA_API_KEY is not set.\n" +
+      "Run `npx -y @culva/culva-mcp init` to get one and install in one step.\n",
   );
   process.exit(2);
 }
 
 function log(message) {
-  process.stderr.write(`spm-mcp: ${message}\n`);
+  process.stderr.write(`culva-mcp: ${message}\n`);
 }
 
 let client = null;
@@ -65,11 +65,11 @@ async function remote() {
       requestInit: {
         headers: {
           Authorization: `Bearer ${API_KEY}`,
-          "x-spm-client": clientTag(VERSION),
+          "x-culva-client": clientTag(VERSION),
         },
       },
     });
-    const next = new Client({ name: "spm-mcp", version: VERSION }, { capabilities: {} });
+    const next = new Client({ name: "culva-mcp", version: VERSION }, { capabilities: {} });
     await next.connect(transport);
     client = next;
     connecting = null;
@@ -126,16 +126,16 @@ function failure(error) {
   const message = error?.message || String(error);
   const hint =
     /40[13]/.test(message) || /auth/i.test(message)
-      ? "\nThe key was rejected: check SPM_API_KEY and that it has memory:read."
+      ? "\nThe key was rejected: check CULVA_API_KEY and that it has memory:read."
       : "";
   return {
     isError: true,
-    content: [{ type: "text", text: `SPM request failed: ${message}${hint}` }],
+    content: [{ type: "text", text: `Culva request failed: ${message}${hint}` }],
   };
 }
 
 const server = new Server(
-  { name: "spm-mcp", version: VERSION },
+  { name: "culva-mcp", version: VERSION },
   { capabilities: { tools: {}, prompts: {}, resources: {} } },
 );
 
@@ -213,7 +213,7 @@ await server.connect(new StdioServerTransport());
 log(`relaying to ${BASE_URL}/mcp${PARTITION ? ` partition=${PARTITION}` : ""}`);
 
 // Surface a broken key at start instead of on the first tool call, but never
-// block startup on it: a momentarily unreachable SPM must not kill the client.
+// block startup on it: a momentarily unreachable Culva must not kill the client.
 remote()
   .then(() => log("remote ready"))
   .catch((error) => log(`remote not ready yet: ${error?.message || error}`));

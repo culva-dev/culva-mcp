@@ -5,7 +5,7 @@
 // We hand-roll the envelope instead of pulling the SDK: the shim must stay
 // small, and only three operations are traced.
 //
-// Enabled only when SPM_OTLP_ENDPOINT is set. Exports are bounded and
+// Enabled only when CULVA_OTLP_ENDPOINT is set. Exports are bounded and
 // best-effort: a dead collector never fails a tool call or blocks exit.
 
 import { randomBytes } from "node:crypto";
@@ -20,9 +20,9 @@ const QUEUE_LIMIT = 500;
 const FLUSH_TIMEOUT_MS = 2_000;
 const EXPORT_TIMEOUT_MS = 3_000;
 
-const ENDPOINT = (process.env.SPM_OTLP_ENDPOINT || "").trim();
+const ENDPOINT = (process.env.CULVA_OTLP_ENDPOINT || "").trim();
 const HEADERS = Object.fromEntries(
-  (process.env.SPM_OTLP_HEADERS || "")
+  (process.env.CULVA_OTLP_HEADERS || "")
     .split(",")
     .map((pair) => pair.split("=", 2).map((part) => part.trim()))
     .filter(([name, value]) => name && value),
@@ -30,7 +30,7 @@ const HEADERS = Object.fromEntries(
 const CAPTURE_CONTENT = /^(1|true)$/i.test(
   process.env.OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT || "",
 );
-const PARTITION = (process.env.SPM_USER_PARTITION || process.env.SPM_OTLP_STORE_ID || "").trim();
+const PARTITION = (process.env.CULVA_USER_PARTITION || process.env.CULVA_OTLP_STORE_ID || "").trim();
 
 const queue = [];
 let flushing = null;
@@ -93,8 +93,8 @@ function spanJson(entry) {
 function resource() {
   return {
     attributes: [
-      { key: "service.name", value: { stringValue: "spm-mcp" } },
-      { key: "service.version", value: { stringValue: process.env.SPM_MCP_VERSION || "0" } },
+      { key: "service.name", value: { stringValue: "culva-mcp" } },
+      { key: "service.version", value: { stringValue: process.env.CULVA_MCP_VERSION || "0" } },
     ],
   };
 }
@@ -103,7 +103,7 @@ async function flushOnce() {
   if (queue.length === 0) return;
   const batch = queue.splice(0, queue.length);
   const body = JSON.stringify({
-    resourceSpans: [{ resource: resource(), scopeSpans: [{ scope: { name: "spm-mcp" }, spans: batch.map(spanJson) }] }],
+    resourceSpans: [{ resource: resource(), scopeSpans: [{ scope: { name: "culva-mcp" }, spans: batch.map(spanJson) }] }],
   });
   try {
     await fetch(traceUrl(), {

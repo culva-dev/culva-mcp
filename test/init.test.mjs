@@ -12,7 +12,7 @@ import { Readable, Writable } from "node:stream";
 import { repoId, clientTag } from "../src/repo.js";
 import { runInit, clineEntry, signupUrl, mergeClineSettings } from "../src/init.js";
 
-const KEY = `spm_live_v1_${"a".repeat(22)}_${"b".repeat(43)}`;
+const KEY = `culva_live_v1_${"a".repeat(22)}_${"b".repeat(43)}`;
 
 function fakeIo(input) {
   const out = [];
@@ -27,35 +27,35 @@ function fakeIo(input) {
 }
 
 test("the same repository yields the same id from different paths", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "spm-repo-"));
+  const dir = await mkdtemp(join(tmpdir(), "culva-repo-"));
   execFileSync("git", ["init", "-q", dir]);
   execFileSync("git", ["-C", dir, "remote", "add", "origin", "git@github.com:acme/widget.git"]);
-  const clone = await mkdtemp(join(tmpdir(), "spm-clone-"));
+  const clone = await mkdtemp(join(tmpdir(), "culva-clone-"));
   execFileSync("git", ["init", "-q", clone]);
   execFileSync("git", ["-C", clone, "remote", "add", "origin", "https://github.com/acme/widget"]);
   assert.equal(repoId(dir), repoId(clone));
 });
 
 test("different repositories get different ids", async () => {
-  const a = await mkdtemp(join(tmpdir(), "spm-a-"));
-  const b = await mkdtemp(join(tmpdir(), "spm-b-"));
+  const a = await mkdtemp(join(tmpdir(), "culva-a-"));
+  const b = await mkdtemp(join(tmpdir(), "culva-b-"));
   assert.notEqual(repoId(a), repoId(b));
 });
 
 test("the id carries no path text", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "spm-hidden-"));
+  const dir = await mkdtemp(join(tmpdir(), "culva-hidden-"));
   assert.match(repoId(dir), /^repo-[0-9a-f]{8}$/);
 });
 
 test("the client tag fits the server's 48-character field", () => {
   const tag = clientTag("0.2.0", "/some/very/long/path/that/keeps/going/on");
-  assert.match(tag, /^spm-mcp\/0\.2\.0\/repo-[0-9a-f]{8}$/);
+  assert.match(tag, /^culva-mcp\/0\.2\.0\/repo-[0-9a-f]{8}$/);
   assert.ok(tag.length <= 48);
 });
 
 test("the signup link is tagged for attribution", () => {
   const url = new URL(signupUrl("/work/my-repo"));
-  assert.equal(url.searchParams.get("utm_source"), "spm-mcp");
+  assert.equal(url.searchParams.get("utm_source"), "culva-mcp");
   assert.equal(url.searchParams.get("utm_medium"), "init");
 });
 
@@ -70,7 +70,7 @@ test("a malformed key writes nothing", async () => {
   });
   assert.equal(code, 1);
   assert.equal(verified, false);
-  assert.match(io.text(), /does not look like an SPM key/);
+  assert.match(io.text(), /does not look like a Culva key/);
 });
 
 test("a key the server rejects writes nothing", async () => {
@@ -98,9 +98,9 @@ test("a verified key prints a usable block", async () => {
   const raw = io.text();
   const printed = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
   assert.equal(printed.mcpServers.spm.command, "npx");
-  assert.deepEqual(printed.mcpServers.spm.args, ["-y", "@spmos/spm-mcp"]);
-  assert.equal(printed.mcpServers.spm.env.SPM_API_KEY, KEY);
-  assert.equal(printed.mcpServers.spm.env.SPM_BASE_URL, "https://example.test");
+  assert.deepEqual(printed.mcpServers.spm.args, ["-y", "@culva/culva-mcp"]);
+  assert.equal(printed.mcpServers.spm.env.CULVA_API_KEY, KEY);
+  assert.equal(printed.mcpServers.spm.env.CULVA_BASE_URL, "https://example.test");
 });
 
 test("--direct still prints the HTTP entry", async () => {
@@ -119,7 +119,7 @@ test("--direct still prints the HTTP entry", async () => {
 });
 
 test("merging keeps existing servers and replaces only spm", async () => {
-  const dir = await mkdtemp(join(tmpdir(), "spm-settings-"));
+  const dir = await mkdtemp(join(tmpdir(), "culva-settings-"));
   const path = join(dir, "nested", "cline_mcp_settings.json");
   await mkdir(join(dir, "nested"), { recursive: true });
   await writeFile(path, JSON.stringify({ mcpServers: { other: { command: "x" } } }));

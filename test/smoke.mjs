@@ -1,21 +1,21 @@
 // Read-only smoke test: starts the shim over stdio, lists tools, and (when a
 // key is present) performs one recall. Safe to run against a real account.
 //
-//   SPM_API_KEY=spm_live_v1_... node test/smoke.mjs
+//   CULVA_API_KEY=culva_live_v1_... node test/smoke.mjs
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import assert from "node:assert/strict";
 
-const key = (process.env.SPM_API_KEY || "").trim();
-assert.ok(key, "SPM_API_KEY is required");
+const key = (process.env.CULVA_API_KEY || "").trim();
+assert.ok(key, "CULVA_API_KEY is required");
 
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [new URL("../src/index.js", import.meta.url).pathname],
   env: {
     PATH: process.env.PATH ?? "",
-    SPM_API_KEY: key,
-    SPM_BASE_URL: process.env.SPM_BASE_URL || "https://api.spmos.ai",
+    CULVA_API_KEY: key,
+    CULVA_BASE_URL: process.env.CULVA_BASE_URL || "https://api.culva.dev",
   },
 });
 

@@ -20,7 +20,7 @@ locally. No telemetry, no repository scanning beyond what the agent passes.
 - Send keys in the `Authorization` header only, never in a URL.
 - Give the smallest scope that works: `memory:read` to answer questions, add
   `memory:write` to save, `memory:partition` only when partitions are used.
-- Keys are revocable at https://app.spmos.ai/api and expire if you set an
+- Keys are revocable at https://app.culva.dev/api and expire if you set an
   expiry. Rotate after pasting one into a shared config.
 
 ## Prompt-injection surface
@@ -31,5 +31,5 @@ human can check the origin.
 
 ## Reporting
 
-Open an issue, or mail security@spmos.ai for anything that should not be
+Open an issue, or mail security@culva.dev for anything that should not be
 public.

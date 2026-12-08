@@ -5,7 +5,7 @@ told. Paste this into `AGENTS.md`, `CLAUDE.md`, or the equivalent your client
 reads at the start of a session.
 
 ```markdown
-## Project memory (SPM)
+## Project memory (Culva)
 
 Tools live under the `spm` server. They are not optional reading — use them.
 

@@ -1,12 +1,12 @@
 # Tracing
 
 The shim emits OpenTelemetry GenAI **memory** spans and exports OTLP/HTTP JSON.
-Off by default; set `SPM_OTLP_ENDPOINT` to turn it on.
+Off by default; set `CULVA_OTLP_ENDPOINT` to turn it on.
 
 | Variable | Meaning |
 |---|---|
-| `SPM_OTLP_ENDPOINT` | Collector base URL or the full `/v1/traces` URL |
-| `SPM_OTLP_HEADERS` | `k=v,k2=v2`, passed through to the exporter |
+| `CULVA_OTLP_ENDPOINT` | Collector base URL or the full `/v1/traces` URL |
+| `CULVA_OTLP_HEADERS` | `k=v,k2=v2`, passed through to the exporter |
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` | `1`/`true` also sends the query text |
 
 Spans: `search_memory` (recall), `upsert_memory` (remember), `delete_memory`
@@ -36,20 +36,20 @@ exporters.
 **Langfuse** — full URL, Basic auth of `public:secret`:
 
 ```bash
-SPM_OTLP_ENDPOINT=https://cloud.langfuse.com/api/public/otel/v1/traces
-SPM_OTLP_HEADERS=authorization=Basic <base64(public:secret)>,x-langfuse-ingestion-version=4
+CULVA_OTLP_ENDPOINT=https://cloud.langfuse.com/api/public/otel/v1/traces
+CULVA_OTLP_HEADERS=authorization=Basic <base64(public:secret)>,x-langfuse-ingestion-version=4
 ```
 
 **LangSmith** — base URL ending at `/otel` (the exporter appends `/v1/traces`):
 
 ```bash
-SPM_OTLP_ENDPOINT=https://api.smith.langchain.com/otel
-SPM_OTLP_HEADERS=x-api-key=<key>
+CULVA_OTLP_ENDPOINT=https://api.smith.langchain.com/otel
+CULVA_OTLP_HEADERS=x-api-key=<key>
 ```
 
 **Braintrust** — full URL, Bearer:
 
 ```bash
-SPM_OTLP_ENDPOINT=https://api.braintrust.dev/otel/v1/traces
-SPM_OTLP_HEADERS=authorization=Bearer <key>
+CULVA_OTLP_ENDPOINT=https://api.braintrust.dev/otel/v1/traces
+CULVA_OTLP_HEADERS=authorization=Bearer <key>
 ```

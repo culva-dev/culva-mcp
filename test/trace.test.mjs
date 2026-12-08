@@ -27,7 +27,7 @@ async function collector() {
 }
 
 test("disabled without an endpoint", async () => {
-  const trace = await load({ SPM_OTLP_ENDPOINT: "" });
+  const trace = await load({ CULVA_OTLP_ENDPOINT: "" });
   assert.equal(trace.tracingEnabled(), false);
   const end = trace.startMemorySpan("recall", {});
   end({ recordCount: 1 });
@@ -36,7 +36,7 @@ test("disabled without an endpoint", async () => {
 test("exports a semconv memory span with a remote parent", async () => {
   const sink = await collector();
   try {
-    const trace = await load({ SPM_OTLP_ENDPOINT: sink.url, SPM_USER_PARTITION: "repo-abc" });
+    const trace = await load({ CULVA_OTLP_ENDPOINT: sink.url, CULVA_USER_PARTITION: "repo-abc" });
     const parent = "00-" + "1".repeat(32) + "-" + "2".repeat(16) + "-01";
     const end = trace.startMemorySpan("recall", {
       context: { traceparent: parent },
@@ -66,7 +66,7 @@ test("exports a semconv memory span with a remote parent", async () => {
 test("malformed traceparent starts a fresh trace", async () => {
   const sink = await collector();
   try {
-    const trace = await load({ SPM_OTLP_ENDPOINT: sink.url });
+    const trace = await load({ CULVA_OTLP_ENDPOINT: sink.url });
     const end = trace.startMemorySpan("delete", { context: { traceparent: "junk" } });
     end({ recordId: "src-1" });
     await new Promise((resolve) => setTimeout(resolve, 900));
@@ -84,7 +84,7 @@ test("content capture follows the standard env switch", async () => {
   const sink = await collector();
   try {
     const trace = await load({
-      SPM_OTLP_ENDPOINT: sink.url,
+      CULVA_OTLP_ENDPOINT: sink.url,
       OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT: "true",
     });
     trace.startMemorySpan("remember", { query: "a decision" })({});

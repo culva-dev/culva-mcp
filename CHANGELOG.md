@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — rename to Culva
+
+- Package and binary renamed `@spmos/spm-mcp` → `@culva/culva-mcp`,
+  `spm-mcp` → `culva-mcp`; hosted endpoints move to `api.culva.dev` /
+  `app.culva.dev` and keys to the `culva_live_v1_` prefix.
+- Environment variables move from `SPM_*` to `CULVA_*`; `init` refuses old
+  `spm_live_v1_` keys and prints the new variable names.
+- The server entry written into client configs stays `spm` so an existing
+  install is replaced, not duplicated.
+
 ## 0.3.1 — 2026-12-04
 
 - Relay the new lesson, session, skill, team, artifact, delegation and usage tools.
@@ -13,7 +23,7 @@
 - OpenTelemetry GenAI memory spans: `search_memory`, `upsert_memory`,
   `delete_memory` with `gen_ai.operation.name`, `gen_ai.provider.name` and
   `gen_ai.memory.store.id`; `record.count` on recall, `record.id` on delete.
-- `SPM_OTLP_ENDPOINT` (plus `SPM_OTLP_HEADERS`) exports OTLP/HTTP JSON. Bounded
+- `CULVA_OTLP_ENDPOINT` (plus `CULVA_OTLP_HEADERS`) exports OTLP/HTTP JSON. Bounded
   queue, drop-oldest, 2 s exit flush; a dead collector never fails a call.
 - Content stays off unless `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` is set.
 - A W3C `traceparent` in the request `_meta` becomes the parent span; malformed

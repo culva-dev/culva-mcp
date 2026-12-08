@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci || npm install
-      - if: ${{ env.SPM_API_KEY != '' }}
+      - if: ${{ env.CULVA_API_KEY != '' }}
         env:
-          SPM_API_KEY: ${{ secrets.SPM_SMOKE_KEY }}
+          CULVA_API_KEY: ${{ secrets.CULVA_SMOKE_KEY }}
         run: npm run smoke
