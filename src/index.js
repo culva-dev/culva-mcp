@@ -46,7 +46,7 @@ if (process.argv[2] === "init") {
 if (!API_KEY) {
   process.stderr.write(
     "culva-mcp: CULVA_API_KEY is not set.\n" +
-      "Run `npx -y @culva/culva-mcp init` to get one and install in one step.\n",
+      "Run `npx -y @spmos/spm-mcp init` to get one and install in one step.\n",
   );
   process.exit(2);
 }

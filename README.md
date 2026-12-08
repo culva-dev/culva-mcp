@@ -5,14 +5,15 @@ what was decided here last time before it starts, and refuses to guess when
 nothing supports the answer.
 
 ```bash
-npx -y @culva/culva-mcp init
+npx -y @spmos/spm-mcp@0.3.3 init
 ```
 
-> **Hosts.** The hosted service answers today on `api.spmos.ai` and
-> `app.spmos.ai`; `culva.dev` is the canonical name and takes over once its DNS
-> is live. This package is not on npm yet; the previous release still installs as
-> `npx -y @spmos/spm-mcp@0.3.3 init` and reads `SPM_API_KEY` where this one reads
-> `CULVA_API_KEY`.
+> **Names and hosts.** This repository is `0.4.0` and publishes as
+> `@culva/culva-mcp`; npm does not have that name yet, so the command above
+> installs the previous release, which reads `SPM_API_KEY` where `0.4.0` reads
+> `CULVA_API_KEY`. The hosted service answers on `api.spmos.ai` and
+> `app.spmos.ai` today; `culva.dev` is the canonical name and takes over once its
+> DNS is live.
 
 One command. It opens the key page, takes the key once, proves it with a real
 call, and writes the client config (`--write`) or prints it. The default entry
