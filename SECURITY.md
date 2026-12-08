@@ -32,4 +32,5 @@ human can check the origin.
 ## Reporting
 
 Open an issue, or mail security@culva.dev for anything that should not be
-public.
+public. culva.dev mail is still being provisioned, so copy security@spmos.ai,
+which receives today.
