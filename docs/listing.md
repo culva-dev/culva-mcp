@@ -32,6 +32,6 @@ mcp, memory, context, agents, rag, personalization, multitenant
 
 ## Links
 
-- Repo: https://github.com/VeridicalTech/culva-mcp
+- Repo: https://github.com/culva-dev/culva-mcp
 - Signup (tracked): https://app.culva.dev/api?utm_source=LISTING&utm_medium=directory
-- Registry: `io.github.VeridicalTech/culva-mcp`
+- Registry: `io.github.culva-dev/culva-mcp`

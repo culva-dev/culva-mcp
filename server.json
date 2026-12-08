@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.VeridicalTech/culva-mcp",
+  "name": "io.github.culva-dev/culva-mcp",
   "title": "Culva MCP",
   "description": "Memory that refuses with a reason instead of guessing; hosted or fully local (Culva Lite).",
   "version": "0.4.0",
   "websiteUrl": "https://culva.dev",
   "repository": {
-    "url": "https://github.com/VeridicalTech/culva-mcp",
+    "url": "https://github.com/culva-dev/culva-mcp",
     "source": "github"
   },
   "remotes": [

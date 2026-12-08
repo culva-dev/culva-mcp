@@ -98,7 +98,7 @@ arguments. Parameters, result shape and failure codes:
 
 ## Self-hosted
 
-The same tools run offline against [Culva Lite](https://github.com/VeridicalTech/culva-lite):
+The same tools run offline against [Culva Lite](https://github.com/culva-dev/culva-lite):
 Postgres with pgvector and a bundled embedding model, no account, no
 telemetry. The stack serves `/mcp` on loopback and `bin/culva-local endpoint`
 prints the URL and the bearer. Point `CULVA_BASE_URL` at it and use that bearer
