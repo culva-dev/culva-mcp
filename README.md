@@ -11,8 +11,8 @@ npx -y @spmos/spm-mcp@0.3.3 init
 > **Names and hosts.** This repository is `0.4.0` and publishes as
 > `@culva/culva-mcp`; npm does not have that name yet, so the command above
 > installs the previous release, which reads `SPM_API_KEY` where `0.4.0` reads
-> `CULVA_API_KEY`. The hosted service answers on `api.spmos.ai` and
-> `app.spmos.ai` today; `culva.dev` is the canonical name and takes over once its
+> `CULVA_API_KEY`. The hosted service answers on `api.culva.dev` and
+> `app.culva.dev` today; `culva.dev` is the canonical name and takes over once its
 > DNS is live.
 
 One command. It opens the key page, takes the key once, proves it with a real
@@ -60,7 +60,7 @@ Manual config, if you prefer:
   "mcpServers": {
     "spm": {
       "type": "streamableHttp",
-      "url": "https://api.spmos.ai/mcp",
+      "url": "https://api.culva.dev/mcp",
       "headers": { "Authorization": "Bearer culva_live_v1_YOUR_KEY" },
       "disabled": false,
       "autoApprove": []
@@ -83,7 +83,7 @@ Clients that can only run a command:
 }
 ```
 
-Create the key at <https://app.spmos.ai/api?utm_source=culva-mcp&utm_medium=readme>
+Create the key at <https://app.culva.dev/api?utm_source=culva-mcp&utm_medium=readme>
 with `memory:read` and `memory:write`; tick `memory:partition` too, otherwise
 the server falls back to one shared partition and says so once on stderr.
 `CULVA_USER_PARTITION` overrides the derived one, `CULVA_BASE_URL` points at

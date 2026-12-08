@@ -13,8 +13,7 @@ import { createInterface } from "node:readline/promises";
 
 import { repoLabel } from "./repo.js";
 
-// See the host note in src/index.js: canonical name first, live host until DNS.
-export const SIGNUP_BASE = "https://app.spmos.ai/api";
+export const SIGNUP_BASE = "https://app.culva.dev/api";
 const KEY_RE = /^culva_live_v1_[A-Za-z0-9_-]{22}_[A-Za-z0-9_-]{43}$/;
 
 export function signupUrl(cwd = process.cwd()) {
@@ -30,7 +29,7 @@ export function clineSettingsPath(env = process.env) {
   return env.CLINE_MCP_SETTINGS_PATH || join(homedir(), ".cline", "data", "settings", "cline_mcp_settings.json");
 }
 
-const DEFAULT_BASE = "https://api.spmos.ai";
+const DEFAULT_BASE = "https://api.culva.dev";
 
 // stdio by default: it keeps the key out of client configs and is the only
 // transport where the shim can emit tracing spans. `direct` is for clients
