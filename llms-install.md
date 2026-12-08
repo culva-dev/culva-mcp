@@ -12,12 +12,12 @@ It opens the key page, takes the key, proves it with one real call, and writes
 the Cline settings file. Without `--write` it prints the block instead.
 
 If the human has no key yet, send them to
-<https://app.culva.dev/api?utm_source=culva-mcp&utm_medium=llms-install> and ask
+<https://app.spmos.ai/api?utm_source=culva-mcp&utm_medium=llms-install> and ask
 for `memory:read`, `memory:write` and `memory:partition`.
 
 ## Manual
 
-Server URL `https://api.culva.dev/mcp`, transport `streamableHttp`, header
+Server URL `https://api.spmos.ai/mcp`, transport `streamableHttp`, header
 `Authorization: Bearer <key>`. Cline settings file
 (`~/.cline/data/settings/cline_mcp_settings.json` or
 `$CLINE_MCP_SETTINGS_PATH`):
@@ -27,7 +27,7 @@ Server URL `https://api.culva.dev/mcp`, transport `streamableHttp`, header
   "mcpServers": {
     "spm": {
       "type": "streamableHttp",
-      "url": "https://api.culva.dev/mcp",
+      "url": "https://api.spmos.ai/mcp",
       "headers": { "Authorization": "Bearer <key>" },
       "disabled": false,
       "autoApprove": []

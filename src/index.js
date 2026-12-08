@@ -24,7 +24,9 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 
 const VERSION = "0.4.0";
-const BASE_URL = (process.env.CULVA_BASE_URL || "https://api.culva.dev").replace(/\/$/, "");
+// culva.dev is the canonical host and takes over once its DNS is live; the
+// service answers on the SPMOS host until then.
+const BASE_URL = (process.env.CULVA_BASE_URL || "https://api.spmos.ai").replace(/\/$/, "");
 const TIMEOUT_MS = Number(process.env.CULVA_TIMEOUT_MS || 30_000);
 // Memory follows the repository by default, so `user_partition` never has to
 // be explained. An explicit CULVA_USER_PARTITION still wins (shared or per-person

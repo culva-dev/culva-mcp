@@ -15,7 +15,7 @@ const transport = new StdioClientTransport({
   env: {
     PATH: process.env.PATH ?? "",
     CULVA_API_KEY: key,
-    CULVA_BASE_URL: process.env.CULVA_BASE_URL || "https://api.culva.dev",
+    CULVA_BASE_URL: process.env.CULVA_BASE_URL || "https://api.spmos.ai",
   },
 });
 

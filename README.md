@@ -8,6 +8,12 @@ nothing supports the answer.
 npx -y @culva/culva-mcp init
 ```
 
+> **Hosts.** The hosted service answers today on `api.spmos.ai` and
+> `app.spmos.ai`; `culva.dev` is the canonical name and takes over once its DNS
+> is live. This package is not on npm yet; the previous release still installs as
+> `npx -y @spmos/spm-mcp@0.3.3 init` and reads `SPM_API_KEY` where this one reads
+> `CULVA_API_KEY`.
+
 One command. It opens the key page, takes the key once, proves it with a real
 call, and writes the client config (`--write`) or prints it. The default entry
 runs this package as a local stdio shim; `--direct` writes the hosted
@@ -53,7 +59,7 @@ Manual config, if you prefer:
   "mcpServers": {
     "spm": {
       "type": "streamableHttp",
-      "url": "https://api.culva.dev/mcp",
+      "url": "https://api.spmos.ai/mcp",
       "headers": { "Authorization": "Bearer culva_live_v1_YOUR_KEY" },
       "disabled": false,
       "autoApprove": []
@@ -76,7 +82,7 @@ Clients that can only run a command:
 }
 ```
 
-Create the key at <https://app.culva.dev/api?utm_source=culva-mcp&utm_medium=readme>
+Create the key at <https://app.spmos.ai/api?utm_source=culva-mcp&utm_medium=readme>
 with `memory:read` and `memory:write`; tick `memory:partition` too, otherwise
 the server falls back to one shared partition and says so once on stderr.
 `CULVA_USER_PARTITION` overrides the derived one, `CULVA_BASE_URL` points at

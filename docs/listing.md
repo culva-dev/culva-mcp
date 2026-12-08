@@ -15,7 +15,7 @@ Culva MCP gives an agent memory that can say "I don't know". Answers must be
 backed by a stored source: the server returns `gate_reason` and evidence refs,
 and abstains with a machine-readable reason when support is missing. Memory is
 partitioned per end user inside a tenant, so one customer's context never
-leaks into another's recall. Hosted at `https://api.culva.dev/mcp`
+leaks into another's recall. Hosted at `https://api.spmos.ai/mcp`
 (`streamableHttp`, bearer key); a stdio relay ships in this repo for clients
 that cannot send headers.
 
@@ -33,5 +33,5 @@ mcp, memory, context, agents, rag, personalization, multitenant
 ## Links
 
 - Repo: https://github.com/culva-dev/culva-mcp
-- Signup (tracked): https://app.culva.dev/api?utm_source=LISTING&utm_medium=directory
+- Signup (tracked): https://app.spmos.ai/api?utm_source=LISTING&utm_medium=directory
 - Registry: `io.github.culva-dev/culva-mcp`
